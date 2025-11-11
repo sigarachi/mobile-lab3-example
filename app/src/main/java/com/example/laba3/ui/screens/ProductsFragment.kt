@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.laba3.data.models.ProductDataSpec
+import com.example.laba3.data.repository.CartRepository
 import com.example.laba3.data.repository.ProductRepository
 import com.example.laba3.databinding.FragmentProductsBinding
 import com.example.laba3.ui.adapters.ProductsAdapter
@@ -19,6 +20,12 @@ class ProductsFragment: Fragment() {
     private val binding get() = _binding!!
 
     private lateinit var productsAdapter: ProductsAdapter
+
+    private var onCartUpdate: (() -> Unit)? = null
+
+    fun setOnCartUpdateListener(listener: () -> Unit) {
+        this.onCartUpdate = listener
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -35,15 +42,13 @@ class ProductsFragment: Fragment() {
 
         setupUI()
         loadData()
-
-
     }
 
     private fun loadData() {
         productsAdapter.submitList(ProductRepository().getProducts())
     }
     private fun setupUI() {
-        productsAdapter = ProductsAdapter { product ->  showProductDetails(product)}
+        productsAdapter = ProductsAdapter { product ->  addToCart(product)}
 
         val recycler = binding.recycler
 
@@ -58,10 +63,13 @@ class ProductsFragment: Fragment() {
 
     }
 
-    private fun showProductDetails(product: ProductDataSpec) {
+    private fun addToCart(product: ProductDataSpec) {
+        CartRepository.addToCart(product)
+        onCartUpdate?.invoke()
+
         android.widget.Toast.makeText(
             requireContext(),
-            "Clicked: ${product.name}",
+            "${product.name} добавлен в корзину",
             android.widget.Toast.LENGTH_SHORT
         ).show()
     }

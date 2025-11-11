@@ -1,3 +1,5 @@
 <resources>
-    <string name="app_name">Laba3</string>
+    <string name="app_name" translatable="false">Laba3</string>
+    <string name="home_fragment_name">Home</string>
+    <string name="product_fragment_name">Cart</string>
 </resources>

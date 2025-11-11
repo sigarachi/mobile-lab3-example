@@ -13,28 +13,28 @@ class ProductRepository : List<ProductDataSpec> {
             imageRes = R.drawable.ic_launcher_foreground
         ),
         ProductDataSpec(
-            id="1",
+            id="2",
             name="Товар 2",
             description = "Описание товара 2",
             price = 199.9,
             imageRes = R.drawable.ic_launcher_foreground
         ),
         ProductDataSpec(
-            id="1",
+            id="3",
             name="Товар 3",
             description = "Описание товара 3",
             price = 199.9,
             imageRes = R.drawable.ic_launcher_foreground
         ),
         ProductDataSpec(
-            id="1",
+            id="4",
             name="Товар 4",
             description = "Описание товара 4",
             price = 199.9,
             imageRes = R.drawable.ic_launcher_foreground
         ),
         ProductDataSpec(
-            id="1",
+            id="5",
             name="Товар 5",
             description = "Описание товара 5",
             price = 199.9,
