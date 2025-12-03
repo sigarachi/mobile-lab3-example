@@ -18,7 +18,6 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Показываем первый фрагмент при запуске
         if (savedInstanceState == null) {
             showProductsFragment()
         }
